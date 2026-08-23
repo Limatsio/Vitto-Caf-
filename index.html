@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitto Café — Diario de Sabores · Providencia</title>
+<meta name="description" content="Vitto Café, Miguel Claro 1047, Providencia. Una edición viva de nuestro menú: masa madre, almuerzos de autor y repostería de la tarde.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#FFF9F8',
+          ivory: '#FFFDFB',
+          blush: '#F8D3DA',
+          rose: '#F3A8B5',
+          guinda: '#8B1E3F',
+          guindadeep: '#5E1329',
+          cacao: '#3A2A28',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --panel-a: #FFF9F8;
+    --panel-b: #F8D3DA;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:#FFF9F8;
+    color:#3A2A28;
+  }
+  h1,h2,h3,.font-display{ font-family:'Playfair Display', serif; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition-duration:.01ms !important; animation-duration:.01ms !important; }
+  }
+
+  /* ---------- Left living cover panel ---------- */
+  .left-panel{
+    background: radial-gradient(120% 120% at 15% 0%, var(--panel-b) 0%, var(--panel-a) 55%);
+    transition: background 1.1s ease;
+  }
+  body[data-chapter="2"] .left-panel{ --panel-a:#FFF3EF; --panel-b:#F3A8B5; }
+  body[data-chapter="3"] .left-panel{ --panel-a:#FCEFEF; --panel-b:#E9A9BC; }
+
+  /* blob organic masks */
+  .blob-a{ border-radius: 63% 37% 54% 46% / 55% 45% 60% 40%; }
+  .blob-b{ border-radius: 42% 58% 63% 37% / 41% 53% 47% 59%; }
+  .blob-c{ border-radius: 55% 45% 38% 62% / 63% 40% 60% 37%; }
+  .blob-d{ border-radius: 38% 62% 55% 45% / 45% 38% 62% 55%; }
+  .video-blob{ border-radius: 58% 42% 61% 39% / 47% 57% 43% 53%; }
+
+  /* ghost chapter numerals */
+  .ghost-num{
+    font-family:'Playfair Display', serif;
+    font-weight:800;
+    color:#8B1E3F;
+    opacity:.07;
+    line-height:.8;
+    user-select:none;
+    pointer-events:none;
+  }
+
+  /* editorial index leader lines */
+  .leader{
+    border-bottom: 1.5px dotted rgba(58,42,40,.35);
+    flex:1;
+    margin:0 .75rem;
+    transform: translateY(-4px);
+  }
+
+  /* dish hover focus */
+  .dish{ transition: opacity .5s ease, filter .5s ease; }
+  .dish.dimmed{ opacity:.32; filter: blur(.5px); }
+
+  /* floating ingredient tag */
+  .tag-float{
+    backdrop-filter: blur(6px);
+    background: rgba(255,249,248,.82);
+    box-shadow: 0 8px 20px -10px rgba(58,42,40,.35);
+  }
+
+  /* pull quote mark */
+  .quote-mark{
+    font-family:'Playfair Display', serif;
+    font-weight:800;
+    line-height:.7;
+  }
+
+  .fade-up{ opacity:0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .fade-up.in{ opacity:1; transform: translateY(0); }
+
+  ::selection{ background:#F3A8B5; color:#3A2A28; }
+
+  /* scrollbar accent (progressive enhancement) */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:#FFF9F8; }
+  ::-webkit-scrollbar-thumb{ background:#F3A8B5; border-radius:10px; }
+
+  .ambience-btn.active{
+    background:#8B1E3F;
+    color:#FFF9F8;
+  }
+
+  /* ---------- Accordion (Carta Completa) ---------- */
+  .accordion-panel{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .5s ease;
+  }
+  .accordion-toggle svg{ transition: transform .3s ease; }
+  .accordion-toggle.open svg{ transform: rotate(180deg); }
+  .accordion-toggle.open{ background:#8B1E3F; border-color:#8B1E3F; }
+  .accordion-toggle.open span{ color:#FFF9F8; }
+
+  /* ---------- UberEats high-contrast accents ---------- */
+  .ubereats-banner{
+    background: linear-gradient(135deg, #06C167 0%, #05A85B 100%);
+  }
+  .ubereats-strip{
+    background: repeating-linear-gradient(135deg, #8B1E3F, #8B1E3F 22px, #5E1329 22px, #5E1329 44px);
+  }
+</style>
+</head>
+
+<body data-chapter="1" class="antialiased">
+
+<div class="lg:grid lg:grid-cols-2">
+
+  <!-- ============================================================ -->
+  <!-- LEFT — LIVING COVER (sticky on desktop)                       -->
+  <!-- ============================================================ -->
+  <aside class="left-panel lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between px-6 sm:px-10 lg:px-14 py-10 lg:py-12 border-b lg:border-b-0 lg:border-r border-blush/70 relative overflow-hidden">
+
+    <!-- top: eyebrow + rating credential -->
+    <div class="relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] uppercase text-cacao/60">
+      <span>Ficha viva · Providencia</span>
+      <span class="flex items-center gap-1 text-guinda">★ 4.8 <span class="text-cacao/50 font-medium normal-case tracking-normal">· +100 reseñas</span></span>
+    </div>
+
+    <!-- masthead -->
+    <div class="relative z-10 mt-8 lg:mt-10">
+      <h1 class="font-display text-[15vw] sm:text-6xl lg:text-[3.6rem] xl:text-[4.2rem] leading-[0.92] font-semibold text-cacao">
+        Vitto<br><span class="italic text-guinda">Café</span> ♥
+      </h1>
+      <p class="mt-4 text-cacao/60 text-sm sm:text-base max-w-xs leading-relaxed">
+        Un diario de sabores servido a diario en Miguel Claro 1047. Café de especialidad, masa madre y cocina de casa.
+      </p>
+    </div>
+
+    <!-- live status -->
+    <div class="relative z-10 mt-8 flex items-center gap-3 text-sm">
+      <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.18)]"></span>
+      <span id="statusText" class="font-semibold text-cacao">Calculando horario…</span>
+    </div>
+
+    <!-- UberEats — banner de alto contraste -->
+    <a href="https://www.ubereats.com" target="_blank" rel="noopener"
+       class="ubereats-banner relative z-10 mt-6 flex items-center justify-between gap-3 rounded-2xl px-5 py-4 shadow-xl shadow-emerald-900/20 hover:brightness-105 transition-all group">
+      <div>
+        <p class="text-white/80 text-[11px] font-semibold uppercase tracking-wide">Delivery a domicilio</p>
+        <p class="text-white font-display text-lg font-semibold leading-tight">Pide a Domicilio<br>por UberEats</p>
+      </div>
+      <span class="w-11 h-11 shrink-0 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </span>
+    </a>
+
+    <!-- ambience video, organic mask -->
+    <div class="relative z-10 mt-8">
+      <div class="video-blob overflow-hidden w-full max-w-[280px] aspect-[3/4] mx-auto lg:mx-0 shadow-2xl shadow-guinda/20 relative">
+        <video class="w-full h-full object-cover" autoplay muted loop playsinline
+               poster="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=800&auto=format&fit=crop">
+          <!-- Reemplazar con el video real de @vitto.cafee -->
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        </video>
+        <div class="absolute bottom-4 left-0 right-0 text-center">
+          <span class="tag-float inline-block text-[11px] font-semibold text-cacao px-3 py-1.5 rounded-full">@vitto.cafee</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ambience selector -->
+    <div class="relative z-10 mt-9">
+      <p class="font-display italic text-guinda text-sm mb-3">Elige tu momento</p>
+      <div class="flex gap-2" id="ambienceSelector">
+        <button data-chapter="1" class="ambience-btn active flex-1 text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-full border border-guinda/30 bg-white/70 text-cacao transition-colors">I · Mañana</button>
+        <button data-chapter="2" class="ambience-btn flex-1 text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-full border border-guinda/30 bg-white/70 text-cacao transition-colors">II · Tarde</button>
+        <button data-chapter="3" class="ambience-btn flex-1 text-xs sm:text-sm font-semibold px-3 py-2.5 rounded-full border border-guinda/30 bg-white/70 text-cacao transition-colors">III · Té</button>
+      </div>
+      <p class="mt-3 text-xs text-cacao/50">Explorando ahora — <span id="chapterCaption" class="font-semibold text-cacao/80">La Mañana &amp; La Masa Madre</span></p>
+    </div>
+
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- RIGHT — SCROLLABLE EDITORIAL GALLERY                          -->
+  <!-- ============================================================ -->
+  <main class="relative">
+
+    <!-- masthead strip -->
+    <div class="px-6 sm:px-10 lg:px-16 pt-14 pb-8 border-b border-blush/60">
+      <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-cacao/45 mb-6">Edición N.º 01 — Verano 2026</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-cacao mb-8">Índice de la edición</h2>
+      <nav class="space-y-3 text-sm sm:text-base">
+        <a href="#chapter-1" class="flex items-center text-cacao/75 hover:text-guinda transition-colors">
+          <span class="font-display italic text-guinda mr-2">I.</span> La Mañana &amp; La Masa Madre <span class="leader"></span> <span class="text-cacao/40">01</span>
+        </a>
+        <a href="#chapter-2" class="flex items-center text-cacao/75 hover:text-guinda transition-colors">
+          <span class="font-display italic text-guinda mr-2">II.</span> Almuerzos de Autor &amp; Casa <span class="leader"></span> <span class="text-cacao/40">02</span>
+        </a>
+        <a href="#chapter-3" class="flex items-center text-cacao/75 hover:text-guinda transition-colors">
+          <span class="font-display italic text-guinda mr-2">III.</span> Tardes Dulces &amp; Repostería <span class="leader"></span> <span class="text-cacao/40">03</span>
+        </a>
+        <a href="#resenas" class="flex items-center text-cacao/75 hover:text-guinda transition-colors">
+          <span class="font-display italic text-guinda mr-2">IV.</span> Comunidad &amp; Experiencias <span class="leader"></span> <span class="text-cacao/40">04</span>
+        </a>
+        <a href="#colofon" class="flex items-center text-cacao/75 hover:text-guinda transition-colors">
+          <span class="font-display italic text-guinda mr-2">V.</span> Dónde encontrarnos <span class="leader"></span> <span class="text-cacao/40">05</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- ======================= CHAPTER I ======================= -->
+    <section id="chapter-1" data-chapter-section="1" class="relative px-6 sm:px-10 lg:px-16 pt-16 pb-10">
+      <span class="ghost-num absolute -top-4 -left-2 sm:left-0 text-[9rem] sm:text-[12rem]">I</span>
+      <div class="relative">
+        <p class="font-display italic text-guinda text-lg mb-2">Capítulo I</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-cacao mb-4">La Mañana &amp; La Masa Madre</h2>
+        <p class="text-cacao/60 max-w-xl leading-relaxed mb-14">Cada jornada empieza igual: masa fermentada por 24 horas, café recién molido y la luz entrando por Miguel Claro. Esta es la carta con la que despertamos.</p>
+      </div>
+
+      <div class="chapter-dishes space-y-20">
+
+        <!-- Dish 01 — feature -->
+        <article data-id="d1" class="dish grid sm:grid-cols-[0.9fr_1.1fr] gap-8 items-center">
+          <div class="relative blob-a overflow-hidden aspect-[4/5] shadow-xl shadow-guinda/10">
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?q=80&w=800&auto=format&fit=crop" alt="Desayuno Vittorio con masa madre, huevos y palta" class="w-full h-full object-cover">
+            <span class="tag-float absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[-3deg]">🍞 Masa madre</span>
+            <span class="tag-float absolute bottom-5 right-4 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[2deg]">👨‍🍳 Recomienda el chef</span>
+          </div>
+          <div>
+            <div class="flex items-start gap-4 mb-3">
+              <span class="font-display text-4xl text-guinda/30 font-bold">01</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-cacao">Desayuno Vittorio</h3>
+                <span class="font-display text-xl text-guinda font-bold">$7.990</span>
+              </div>
+            </div>
+            <p class="text-cacao/60 leading-relaxed mb-4 max-w-md">Nuestro plato insignia: la mesa completa para partir bien el día, servida sobre pan de masa madre horneado esa misma mañana.</p>
+            <ul class="text-sm text-cacao/70 space-y-1.5 border-t border-blush/70 pt-4 max-w-xs">
+              <li>· Pan de masa madre artesanal</li>
+              <li>· Huevos a elección</li>
+              <li>· Palta Hass y jamón serrano</li>
+              <li>· Queso fresco de campo</li>
+              <li>· Café o té de la casa</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Dish 02 — feature, reversed -->
+        <article data-id="d2" class="dish grid sm:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+          <div class="sm:order-2 relative blob-b overflow-hidden aspect-[4/5] shadow-xl shadow-guinda/10">
+            <img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?q=80&w=800&auto=format&fit=crop" alt="Tostada de masa madre con palta y huevo pochado" class="w-full h-full object-cover">
+            <span class="tag-float absolute top-5 right-5 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[3deg]">🥑 Veggie</span>
+          </div>
+          <div class="sm:order-1">
+            <div class="flex items-start gap-4 mb-3">
+              <span class="font-display text-4xl text-guinda/30 font-bold">02</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-cacao">Tostadas Palta Pochet</h3>
+                <span class="font-display text-xl text-guinda font-bold">$6.500</span>
+              </div>
+            </div>
+            <p class="text-cacao/60 leading-relaxed mb-4 max-w-md">Ligera, fresca y siempre pedida dos veces. El huevo pochado se rompe justo cuando el pan aún está tibio.</p>
+            <ul class="text-sm text-cacao/70 space-y-1.5 border-t border-blush/70 pt-4 max-w-xs">
+              <li>· Masa madre tostada</li>
+              <li>· Palta machacada al limón</li>
+              <li>· Huevo pochado</li>
+              <li>· Semillas tostadas</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Beverage list — editorial, no photos -->
+        <div data-id="dbev" class="dish">
+          <p class="font-display italic text-guinda text-sm mb-5">— Para beber esta mañana —</p>
+          <div class="divide-y divide-blush/70 border-y border-blush/70 max-w-2xl">
+            <div class="flex items-center justify-between py-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-display text-2xl text-guinda/30 font-bold w-8">03</span>
+                <div>
+                  <h4 class="font-display text-lg font-semibold text-cacao">Cafecito Vitto Latte</h4>
+                  <p class="text-cacao/50 text-xs mt-0.5">Espresso de especialidad, leche vaporizada, arte latte</p>
+                </div>
+              </div>
+              <span class="font-display font-bold text-guinda whitespace-nowrap">$3.500</span>
+            </div>
+            <div class="flex items-center justify-between py-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-display text-2xl text-guinda/30 font-bold w-8">04</span>
+                <div>
+                  <h4 class="font-display text-lg font-semibold text-cacao">Flat White</h4>
+                  <p class="text-cacao/50 text-xs mt-0.5">Doble espresso, textura sedosa, cuerpo intenso</p>
+                </div>
+              </div>
+              <span class="font-display font-bold text-guinda whitespace-nowrap">$3.800</span>
+            </div>
+            <div class="flex items-center justify-between py-4">
+              <div class="flex items-baseline gap-4">
+                <span class="font-display text-2xl text-guinda/30 font-bold w-8">05</span>
+                <div>
+                  <h4 class="font-display text-lg font-semibold text-cacao">Chai Latte</h4>
+                  <p class="text-cacao/50 text-xs mt-0.5">Especiado, con canela, miel y leche vaporizada</p>
+                </div>
+              </div>
+              <span class="font-display font-bold text-guinda whitespace-nowrap">$4.500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= Acordeón — Carta Completa Capítulo I ======= -->
+        <div class="accordion-block max-w-2xl">
+          <button class="accordion-toggle w-full flex items-center justify-between gap-4 border border-guinda/30 rounded-full px-6 py-4 bg-white/70 hover:bg-white transition-colors">
+            <span class="font-display italic text-guinda text-base sm:text-lg transition-colors">Ver Carta Completa de Cafetería y Desayunos</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-guinda shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner pt-6 pb-2">
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Espresso</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Extracción intensa y aromática, base de nuestra carta de café.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$2.200</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Double Espresso</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Doble shot para los días que piden un poco más.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$2.600</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Americano</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Espresso alargado con agua caliente, suave y limpio.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$2.500</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Cappuccino</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Espresso, leche vaporizada y espuma aterciopelada.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$3.200</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Mocaccino</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Espresso, chocolate y leche vaporizada.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$3.800</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h5 class="font-display text-base font-semibold text-cacao">Iced Matcha Latte</h5>
+                    <span class="text-[10px] font-semibold uppercase tracking-wide bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Veggie</span>
+                  </div>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Matcha ceremonial con leche fría y hielo.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$4.200</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h5 class="font-display text-base font-semibold text-cacao">Tostón Jamón Serrano</h5>
+                    <span class="text-[10px] font-semibold uppercase tracking-wide bg-blush/60 text-guinda px-2 py-0.5 rounded-full">Masa Madre</span>
+                  </div>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Masa madre tostada, jamón serrano y queso fundido.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$6.800</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h5 class="font-display text-base font-semibold text-cacao">Pailita de Huevos con Tostadas</h5>
+                    <span class="text-[10px] font-semibold uppercase tracking-wide bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Gluten Free</span>
+                  </div>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Huevos revueltos a la sartén, servidos con tostadas de acompañamiento.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$5.500</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================= PULL QUOTE 1 ======================= -->
+    <blockquote class="px-6 sm:px-10 lg:px-16 py-20 text-center max-w-2xl mx-auto">
+      <span class="quote-mark text-7xl text-blush">"</span>
+      <p class="font-display italic text-2xl sm:text-3xl text-cacao leading-snug -mt-6">
+        El ambiente es precioso, súper acogedor y con mucho detalle. Se nota el cariño en cada rincón.
+      </p>
+      <footer class="mt-5 text-sm text-cacao/50">— Antonia R. · Google Reviews ★★★★★</footer>
+    </blockquote>
+
+    <!-- ======================= CHAPTER II ======================= -->
+    <section id="chapter-2" data-chapter-section="2" class="relative px-6 sm:px-10 lg:px-16 pt-4 pb-10 border-t border-blush/60">
+      <span class="ghost-num absolute -top-4 -left-2 sm:left-0 text-[9rem] sm:text-[12rem]">II</span>
+      <div class="relative pt-12">
+        <p class="font-display italic text-guinda text-lg mb-2">Capítulo II</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-cacao mb-4">Almuerzos de Autor &amp; Casa</h2>
+        <p class="text-cacao/60 max-w-xl leading-relaxed mb-14">Recetas de olla lenta junto a platos de temporada. La idea es simple: que sepa a comida hecha por alguien que te quiere.</p>
+      </div>
+
+      <div class="chapter-dishes space-y-20">
+
+        <!-- Dish — Mechada -->
+        <article data-id="d3" class="dish grid sm:grid-cols-[0.9fr_1.1fr] gap-8 items-center">
+          <div class="relative blob-c overflow-hidden aspect-[4/5] shadow-xl shadow-guinda/10">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="Carne mechada a la olla con puré casero" class="w-full h-full object-cover">
+            <span class="tag-float absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[-2deg]">🍲 Olla lenta</span>
+          </div>
+          <div>
+            <div class="flex items-start gap-4 mb-3">
+              <span class="font-display text-4xl text-guinda/30 font-bold">06</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-cacao">Carne Mechada a la Olla</h3>
+                <span class="font-display text-xl text-guinda font-bold">$8.900</span>
+              </div>
+            </div>
+            <p class="text-cacao/60 leading-relaxed mb-4 max-w-md">Cocción lenta durante horas hasta que la carne se deshace sola. Con puré casero y ensalada del día.</p>
+            <ul class="text-sm text-cacao/70 space-y-1.5 border-t border-blush/70 pt-4 max-w-xs">
+              <li>· Carne mechada a la olla</li>
+              <li>· Puré casero</li>
+              <li>· Ensalada de estación</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Dish — Teriyaki -->
+        <article data-id="d4" class="dish grid sm:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+          <div class="sm:order-2 relative blob-d overflow-hidden aspect-[4/5] shadow-xl shadow-guinda/10">
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=800&auto=format&fit=crop" alt="Bowl de pollo teriyaki con arroz y vegetales" class="w-full h-full object-cover">
+            <span class="tag-float absolute bottom-5 right-4 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[2deg]">🌶️ Salado</span>
+          </div>
+          <div class="sm:order-1">
+            <div class="flex items-start gap-4 mb-3">
+              <span class="font-display text-4xl text-guinda/30 font-bold">07</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-cacao">Pollo Teriyaki Bowl</h3>
+                <span class="font-display text-xl text-guinda font-bold">$8.500</span>
+              </div>
+            </div>
+            <p class="text-cacao/60 leading-relaxed mb-4 max-w-md">Pollo salteado en salsa teriyaki de la casa, arroz y vegetales salteados al wok.</p>
+            <ul class="text-sm text-cacao/70 space-y-1.5 border-t border-blush/70 pt-4 max-w-xs">
+              <li>· Pollo salteado en teriyaki casero</li>
+              <li>· Arroz al vapor</li>
+              <li>· Vegetales de estación al wok</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Dish — Burrata (list style) -->
+        <div data-id="dburrata" class="dish max-w-2xl">
+          <div class="flex items-baseline gap-4 border-t border-blush/70 pt-5">
+            <span class="font-display text-2xl text-guinda/30 font-bold w-8">08</span>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-3">
+                <h4 class="font-display text-lg font-semibold text-cacao">Ensalada de Burrata y Pesto</h4>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$7.200</span>
+              </div>
+              <p class="text-cacao/50 text-xs mt-1">Burrata cremosa, tomates confitados, rúcula y pesto de albahaca de la casa · <span class="text-guinda font-semibold">Veggie</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= Acordeón — Carta Completa Capítulo II ======= -->
+        <div class="accordion-block max-w-2xl">
+          <button class="accordion-toggle w-full flex items-center justify-between gap-4 border border-guinda/30 rounded-full px-6 py-4 bg-white/70 hover:bg-white transition-colors">
+            <span class="font-display italic text-guinda text-base sm:text-lg transition-colors">Ver Carta Completa de Almuerzos</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-guinda shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner pt-6 pb-2">
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Croque Monsieur</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Pan brioche, jamón, queso gruyère gratinado y bechamel.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$7.500</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Sandwich Mechada Luco</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Mechada, queso fundido y tomate en pan amasado.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$7.900</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Ensalada César Pollo</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Lechuga, pollo grillado, parmesano y aderezo césar casero.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$7.200</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h5 class="font-display text-base font-semibold text-cacao">Sopa o Crema del Día</h5>
+                    <span class="text-[10px] font-semibold uppercase tracking-wide bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Veggie</span>
+                  </div>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Receta rotativa según temporada; consulta la de hoy con el equipo.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$4.900</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================= PULL QUOTE 2 ======================= -->
+    <blockquote class="px-6 sm:px-10 lg:px-16 py-20 text-center max-w-2xl mx-auto">
+      <span class="quote-mark text-7xl text-blush">"</span>
+      <p class="font-display italic text-2xl sm:text-3xl text-cacao leading-snug -mt-6">
+        La mechada sabe a la de mi abuela. Porciones generosas y todo muy fresco.
+      </p>
+      <footer class="mt-5 text-sm text-cacao/50">— Felipe M. · Google Reviews ★★★★★</footer>
+    </blockquote>
+
+    <!-- ======================= FRANJA UBEREATS ======================= -->
+    <div class="ubereats-strip relative overflow-hidden">
+      <div class="px-6 sm:px-10 lg:px-16 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <p class="font-display italic text-xl sm:text-2xl text-cream max-w-lg leading-snug">
+          Llevamos el sabor de casa a tu puerta — pide tus favoritos por UberEats.
+        </p>
+        <a href="https://www.ubereats.com" target="_blank" rel="noopener"
+           class="ubereats-banner shrink-0 inline-flex items-center gap-2 text-white font-semibold text-sm px-6 py-3.5 rounded-full shadow-xl shadow-black/20 hover:brightness-105 transition-all">
+          Pedir por UberEats
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ======================= CHAPTER III ======================= -->
+    <section id="chapter-3" data-chapter-section="3" class="relative px-6 sm:px-10 lg:px-16 pt-4 pb-10 border-t border-blush/60">
+      <span class="ghost-num absolute -top-4 -left-2 sm:left-0 text-[9rem] sm:text-[12rem]">III</span>
+      <div class="relative pt-12">
+        <p class="font-display italic text-guinda text-lg mb-2">Capítulo III</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-cacao mb-4">Tardes Dulces &amp; Repostería</h2>
+        <p class="text-cacao/60 max-w-xl leading-relaxed mb-14">El horno nunca para. Cada tarde sale algo nuevo: mermeladas propias, hojaldre laminado a mano y la excusa perfecta para quedarse un rato más.</p>
+      </div>
+
+      <div class="chapter-dishes space-y-20">
+
+        <!-- Dish — Scones -->
+        <article data-id="d5" class="dish grid sm:grid-cols-[0.9fr_1.1fr] gap-8 items-center">
+          <div class="relative blob-a overflow-hidden aspect-[4/5] shadow-xl shadow-guinda/10">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" alt="Scones recién horneados con mermelada artesanal" class="w-full h-full object-cover">
+            <span class="tag-float absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[-3deg]">🍯 Mermelada propia</span>
+          </div>
+          <div>
+            <div class="flex items-start gap-4 mb-3">
+              <span class="font-display text-4xl text-guinda/30 font-bold">09</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-cacao">Scones con Mermelada Artesanal</h3>
+                <span class="font-display text-xl text-guinda font-bold">$5.900</span>
+              </div>
+            </div>
+            <p class="text-cacao/60 leading-relaxed mb-4 max-w-md">Recién horneados cada tarde, servidos tibios con mermelada de la casa y crema.</p>
+            <ul class="text-sm text-cacao/70 space-y-1.5 border-t border-blush/70 pt-4 max-w-xs">
+              <li>· Scones horneados en el día</li>
+              <li>· Mermelada artesanal de temporada</li>
+              <li>· Crema fresca</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Dish — Croissant -->
+        <article data-id="d6" class="dish grid sm:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
+          <div class="sm:order-2 relative blob-b overflow-hidden aspect-[4/5] shadow-xl shadow-guinda/10">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop" alt="Croissant de almendras con azúcar flor" class="w-full h-full object-cover">
+            <span class="tag-float absolute bottom-5 right-4 text-[11px] font-semibold px-3 py-1 rounded-full rotate-[2deg]">🥐 Hojaldre a mano</span>
+          </div>
+          <div class="sm:order-1">
+            <div class="flex items-start gap-4 mb-3">
+              <span class="font-display text-4xl text-guinda/30 font-bold">10</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-semibold text-cacao">Croissant de Almendra</h3>
+                <span class="font-display text-xl text-guinda font-bold">$4.200</span>
+              </div>
+            </div>
+            <p class="text-cacao/60 leading-relaxed mb-4 max-w-md">Hojaldre laminado a mano, relleno de crema de almendras, dorado en el horno de piso.</p>
+            <ul class="text-sm text-cacao/70 space-y-1.5 border-t border-blush/70 pt-4 max-w-xs">
+              <li>· Hojaldre artesanal</li>
+              <li>· Crema de almendras</li>
+              <li>· Azúcar flor</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Dish — Tarta frambuesa (list) -->
+        <div data-id="dtarta" class="dish max-w-2xl">
+          <div class="flex items-baseline gap-4 border-t border-blush/70 pt-5">
+            <span class="font-display text-2xl text-guinda/30 font-bold w-8">11</span>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-3">
+                <h4 class="font-display text-lg font-semibold text-cacao">Tarta de Frambuesa</h4>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$5.400</span>
+              </div>
+              <p class="text-cacao/50 text-xs mt-1">Masa quebrada, crema pastelera y frambuesas frescas de temporada · <span class="text-guinda font-semibold">Recomienda el chef</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= Acordeón — Carta Completa Capítulo III ======= -->
+        <div class="accordion-block max-w-2xl">
+          <button class="accordion-toggle w-full flex items-center justify-between gap-4 border border-guinda/30 rounded-full px-6 py-4 bg-white/70 hover:bg-white transition-colors">
+            <span class="font-display italic text-guinda text-base sm:text-lg transition-colors">Ver Carta Completa de Repostería</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-guinda shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner pt-6 pb-2">
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Pie de Limón</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Base de galleta, crema de limón y merengue tostado.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$4.500</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Brownie con Helado</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Brownie tibio de chocolate con helado de vainilla.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$4.800</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3 border-b border-blush/60">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Cinnamon Roll</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Enrollado de canela glaseado, horneado en el día.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$3.500</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-4 py-3">
+                <div>
+                  <h5 class="font-display text-base font-semibold text-cacao">Galletas de Chispas Artesanal</h5>
+                  <p class="text-cacao/50 text-xs mt-1 max-w-md">Receta de la casa, crocante por fuera y suave por dentro.</p>
+                </div>
+                <span class="font-display font-bold text-guinda whitespace-nowrap">$2.200</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================= PULL QUOTE 3 ======================= -->
+    <blockquote class="px-6 sm:px-10 lg:px-16 py-20 text-center max-w-2xl mx-auto">
+      <span class="quote-mark text-7xl text-blush">"</span>
+      <p class="font-display italic text-2xl sm:text-3xl text-cacao leading-snug -mt-6">
+        La repostería es una locura, el croissant de almendra es de otro nivel.
+      </p>
+      <footer class="mt-5 text-sm text-cacao/50">— Javiera S. · Google Reviews ★★★★★</footer>
+    </blockquote>
+
+    <!-- ======================= COMUNIDAD & EXPERIENCIAS ======================= -->
+    <section id="resenas" class="relative px-6 sm:px-10 lg:px-16 pt-16 pb-20 border-t border-blush/60 bg-blush/20">
+      <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-cacao/45 mb-3">Capítulo IV</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-cacao mb-12">Comunidad &amp; Experiencias</h2>
+
+      <!-- Rating gigante -->
+      <div class="text-center mb-16">
+        <p class="font-display text-7xl sm:text-8xl lg:text-9xl font-bold text-guinda leading-none">4.8 <span class="text-4xl sm:text-5xl align-top">★</span></p>
+        <p class="mt-3 text-lg sm:text-xl text-cacao/70">de 5.0 en Google Reviews</p>
+        <p class="text-sm text-cacao/50 mt-1">Basado en más de 100 opiniones reales de nuestra comunidad</p>
+      </div>
+
+      <!-- 3 tarjetas de reseñas -->
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-14">
+
+        <article class="bg-white rounded-2xl p-7 border border-blush/60 shadow-md shadow-guinda/5">
+          <div class="text-amber-400 text-lg mb-3 tracking-wider">★★★★★</div>
+          <p class="text-cacao/75 text-sm leading-relaxed mb-5">"Volvimos tres veces en la misma semana. El Desayuno Vittorio es abundante y riquísimo, y el trato del equipo es súper cercano."</p>
+          <p class="font-semibold text-sm text-cacao">— Camila V.</p>
+          <p class="text-xs text-cacao/50">Google Reviews</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-blush/60 shadow-md shadow-guinda/5">
+          <div class="text-amber-400 text-lg mb-3 tracking-wider">★★★★★</div>
+          <p class="text-cacao/75 text-sm leading-relaxed mb-5">"Pedimos por UberEats un domingo lluvioso y llegó todo perfecto, caliente y bien empacado. La mechada Luco es un caballazo."</p>
+          <p class="font-semibold text-sm text-cacao">— Nicolás P.</p>
+          <p class="text-xs text-cacao/50">Google Reviews</p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-7 border border-blush/60 shadow-md shadow-guinda/5">
+          <div class="text-amber-400 text-lg mb-3 tracking-wider">★★★★★</div>
+          <p class="text-cacao/75 text-sm leading-relaxed mb-5">"El pie de limón es de otro planeta y el espacio es hermoso para trabajar en la tarde. Ya es mi oficina informal."</p>
+          <p class="font-semibold text-sm text-cacao">— Trinidad L.</p>
+          <p class="text-xs text-cacao/50">Google Reviews</p>
+        </article>
+
+      </div>
+
+      <!-- CTA gigante -->
+      <div class="text-center">
+        <a href="https://search.google.com/local/writereview?placeid=" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 bg-guinda hover:bg-guindadeep text-cream font-display font-semibold text-lg sm:text-xl px-10 py-5 rounded-full shadow-2xl shadow-guinda/30 hover:scale-[1.02] transition-all">
+          ⭐ ¡Déjanos tu opinión en Google!
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================= COLOFÓN ======================= -->
+    <section id="colofon" class="bg-cacao text-cream/90 px-6 sm:px-10 lg:px-16 py-16">
+      <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-cream/40 mb-8">Capítulo V — Colofón</p>
+
+      <div class="grid sm:grid-cols-2 gap-12">
+        <div>
+          <h3 class="font-display text-2xl sm:text-3xl font-semibold text-blush mb-6">Dónde encontrarnos</h3>
+          <div class="space-y-4 text-sm">
+            <p class="flex gap-3"><span class="text-rose">✦</span> Miguel Claro 1047, Providencia, Región Metropolitana</p>
+            <p class="flex gap-3"><span class="text-rose">✦</span> Lunes a viernes · 08:30 – 20:00 hrs</p>
+            <p class="flex gap-3"><span class="text-rose">✦</span> Sábado y domingo · 09:30 – 20:00 hrs</p>
+            <p class="flex gap-3">
+              <span class="text-rose">✦</span>
+              <a href="https://wa.me/56940088546" target="_blank" rel="noopener" class="hover:text-rose transition-colors">+56 9 4008 8546 — escríbenos por WhatsApp</a>
+            </p>
+          </div>
+
+          <div class="flex gap-4 mt-8">
+            <a href="https://instagram.com/vittocafee" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 hover:bg-rose hover:text-cacao flex items-center justify-center transition-colors" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@vitto.cafee" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/10 hover:bg-rose hover:text-cacao flex items-center justify-center transition-colors" aria-label="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2c.3 1.9 1.6 3.4 3.5 3.9v3a6.9 6.9 0 0 1-3.5-1v6.7a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 2 2.6V2h3z"/></svg>
+            </a>
+          </div>
+
+          <a href="https://search.google.com/local/writereview?placeid=" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 mt-8 border border-cream/30 hover:border-rose hover:text-rose text-cream/85 font-semibold text-sm px-5 py-3 rounded-full transition-colors">
+            Dejar una reseña en Google
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-white/10 h-72 sm:h-full min-h-[260px]">
+          <iframe
+            title="Ubicación de Vitto Café en Miguel Claro 1047, Providencia"
+            src="https://www.google.com/maps?q=Miguel+Claro+1047,+Providencia,+Chile&output=embed"
+            class="w-full h-full grayscale-[15%]"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-cream/35 mt-14">© 2026 Vitto Café — Edición impresa en pantalla, en Providencia.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ FLOATING ORDER CLUSTER ============ -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+  <a href="https://www.ubereats.com" target="_blank" rel="noopener" aria-label="Pedir en UberEats"
+     class="group flex items-center gap-0 bg-cacao hover:bg-guindadeep text-cream rounded-full shadow-xl shadow-cacao/30 transition-all overflow-hidden">
+    <span class="max-w-0 group-hover:max-w-[140px] group-hover:pl-4 overflow-hidden whitespace-nowrap text-xs font-semibold transition-all duration-300">Pedir en UberEats</span>
+    <span class="w-12 h-12 flex items-center justify-center shrink-0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+    </span>
+  </a>
+  <a href="https://wa.me/56940088546" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"
+     class="group flex items-center gap-0 bg-guinda hover:bg-guindadeep text-cream rounded-full shadow-xl shadow-guinda/30 transition-all overflow-hidden">
+    <span class="max-w-0 group-hover:max-w-[100px] group-hover:pl-4 overflow-hidden whitespace-nowrap text-xs font-semibold transition-all duration-300">WhatsApp</span>
+    <span class="w-12 h-12 flex items-center justify-center shrink-0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A10.9 10.9 0 0 0 12 0C5.7 0 .7 5 .7 11.3c0 2 .5 3.9 1.5 5.6L0 24l7.3-1.9a10.9 10.9 0 0 0 4.7 1.1h0c6.3 0 11.4-5 11.4-11.3 0-3-1.2-5.9-3.4-8.1zM12 21.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-4.3 1.1 1.1-4.2-.2-.3a9.3 9.3 0 0 1-1.4-5c0-5.2 4.2-9.4 9.4-9.4 2.5 0 4.9 1 6.6 2.8a9.3 9.3 0 0 1 2.7 6.6c0 5.2-4.3 9.4-9.4 9.4zm5.1-6.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    </span>
+  </a>
+</div>
+
+<script>
+  // ---------- Live open/closed status (America/Santiago) ----------
+  function updateStatus(){
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' }));
+    const day = now.getDay(); // 0 Sun ... 6 Sat
+    const hours = now.getHours() + now.getMinutes() / 60;
+    const isWeekend = (day === 0 || day === 6);
+    const openTime = isWeekend ? 9.5 : 8.5;
+    const closeTime = 20;
+    const isOpen = hours >= openTime && hours < closeTime;
+
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+
+    const fmt = (h) => {
+      const hh = Math.floor(h);
+      const mm = Math.round((h - hh) * 60);
+      return hh.toString().padStart(2,'0') + ':' + mm.toString().padStart(2,'0');
+    };
+
+    if (isOpen) {
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.18)]';
+      text.textContent = 'Abierto ahora · cierra a las ' + fmt(closeTime);
+    } else {
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-cacao/40 shadow-[0_0_0_4px_rgba(58,42,40,0.12)]';
+      const nextOpen = (day === 5 || day === 6) ? 9.5 : 8.5; // heuristic for next day type
+      text.textContent = 'Cerrado ahora · abre a las ' + fmt(nextOpen);
+    }
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  // ---------- Chapter selector (left panel) ----------
+  const chapterTitles = {
+    1: 'La Mañana & La Masa Madre',
+    2: 'Almuerzos de Autor & Casa',
+    3: 'Tardes Dulces & Repostería'
+  };
+  const ambienceButtons = document.querySelectorAll('.ambience-btn');
+  const chapterCaption = document.getElementById('chapterCaption');
+  const bodyEl = document.body;
+
+  function setActiveChapter(ch, scroll){
+    bodyEl.setAttribute('data-chapter', ch);
+    ambienceButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.chapter === String(ch)));
+    chapterCaption.textContent = chapterTitles[ch];
+    if (scroll) {
+      const target = document.getElementById('chapter-' + ch);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.getElementById('ambienceSelector').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    setActiveChapter(btn.dataset.chapter, true);
+  });
+
+  // ---------- Scroll-linked chapter detection (tints left panel) ----------
+  const chapterSections = document.querySelectorAll('[data-chapter-section]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setActiveChapter(entry.target.dataset.chapterSection, false);
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '-15% 0px -55% 0px' });
+  chapterSections.forEach(sec => observer.observe(sec));
+
+  // ---------- Dish hover focus (dim siblings) ----------
+  document.querySelectorAll('.chapter-dishes').forEach(container => {
+    const dishes = container.querySelectorAll('.dish');
+    dishes.forEach(dish => {
+      dish.addEventListener('mouseenter', () => {
+        dishes.forEach(d => { if (d !== dish) d.classList.add('dimmed'); });
+      });
+      dish.addEventListener('mouseleave', () => {
+        dishes.forEach(d => d.classList.remove('dimmed'));
+      });
+    });
+  });
+
+  // ---------- Fade-up reveal on scroll ----------
+  document.querySelectorAll('.dish, blockquote').forEach(el => el.classList.add('fade-up'));
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => revealObserver.observe(el));
+
+  // ---------- Accordion: Ver Carta Completa ----------
+  document.querySelectorAll('.accordion-toggle').forEach(btn => {
+    const panel = btn.nextElementSibling;
+    btn.addEventListener('click', () => {
+      const isOpen = btn.classList.contains('open');
+      if (isOpen) {
+        panel.style.maxHeight = '0px';
+        btn.classList.remove('open');
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.classList.add('open');
+      }
+    });
+  });
+
+  // Keep open accordion panels correctly sized if content reflows (e.g. font load, resize)
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.accordion-toggle.open').forEach(btn => {
+      btn.nextElementSibling.style.maxHeight = btn.nextElementSibling.scrollHeight + 'px';
+    });
+  });
+</script>
+
+</body>
+</html>
